@@ -1,0 +1,6 @@
+Coloque aqui o arquivo da música com este nome EXATO (minúsculas):
+
+    nossa-musica.mp3
+
+(Na Vercel os nomes diferenciam maiúsculas de minúsculas.)
+Se o arquivo não existir, o site mostra o player do Spotify no lugar.

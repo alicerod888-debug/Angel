@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { background: #000; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; background: #000; color: #f7e7ce; overflow-x: hidden; }
+::selection { background: rgba(212, 175, 55, 0.4); color: #fff; }
+:focus-visible { outline: 2px solid #f1d98a; outline-offset: 3px; }
+
+.gold-text {
+  background-image: linear-gradient(110deg, #9c7a1f 0%, #f1d98a 30%, #d4af37 52%, #f7e7ce 75%, #b8902b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gold-btn {
+  background-image: linear-gradient(115deg, #9c7a1f, #f1d98a 38%, #d4af37 68%, #f7e7ce);
+  color: #1a1405; font-weight: 600; letter-spacing: 0.16em; border-radius: 999px;
+  box-shadow: 0 0 34px -6px rgba(212, 175, 55, 0.55);
+  transition: filter 0.3s, box-shadow 0.3s, opacity 0.3s;
+}
+.gold-btn:hover:not(:disabled) { filter: brightness(1.12); box-shadow: 0 0 46px -4px rgba(241, 217, 138, 0.7); }
+.gold-btn:disabled { opacity: 0.35; box-shadow: none; cursor: not-allowed; }
+.gold-frame {
+  padding: 6px;
+  background: linear-gradient(135deg, #f1d98a, #9c7a1f 38%, #d4af37 62%, #7a5d14);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.95), 0 0 44px -14px rgba(212, 175, 55, 0.4);
+}
+.gold-range { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; outline: none; cursor: pointer; width: 100%; }
+.gold-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #f1d98a; box-shadow: 0 0 12px rgba(212, 175, 55, 0.9); }
+.gold-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #f1d98a; box-shadow: 0 0 12px rgba(212, 175, 55, 0.9); }
+
+@keyframes eq { 0%, 100% { transform: scaleY(0.18); } 50% { transform: scaleY(1); } }
+.eq-bar { transform-origin: bottom; transform: scaleY(0.18); animation: eq 1s ease-in-out infinite; animation-play-state: paused; }
+.is-playing .eq-bar { animation-play-state: running; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.disc { animation: spin-slow 9s linear infinite; animation-play-state: paused; }
+.is-playing .disc { animation-play-state: running; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+.shake { animation: shake 0.45s ease-in-out; }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .eq-bar, .disc, .shake { animation: none !important; }
+}
